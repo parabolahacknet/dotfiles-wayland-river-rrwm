@@ -1,0 +1,18 @@
+#!/bin/sh
+
+#------- Gestor de Ventanas
+rrwm &
+
+#------- Entorno Wayland para systemd / D-Bus (mako, portales, etc)
+systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP
+
+#------- Fondo de pantalla
+swaybg -o HDMI-A-1 -i $HOME/Fondos/BlackArch00.png -m fill -o eDP-1 -c c4ffeb -i /home/parabola/Fondos/monika00.jpg -m fit &
+
+#------- Widgets
+eww daemon &
+# Esperar 1 segundo a q eww inicie
+sleep 1
+eww open barra &
+eww open brillo &
