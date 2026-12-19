@@ -1,0 +1,66 @@
+* {
+  font-family: "Hack Nerd Font", monospace;
+  font-size: 12px;
+}
+
+window {
+  background-color: #1a1b26;
+  border-radius: 12px;
+  border: 2px solid #24283b;
+  color: #c0caf5;
+}
+
+#outer-box {
+  padding: 10px;
+  margin: 0;
+  background-color: transparent;
+}
+
+#input {
+  background-color: #24283b;
+  color: #c0caf5;
+  border: 1px solid #414868;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+
+#input:focus {
+  border-color: #7aa2f7;
+}
+
+#scroll {
+  background-color: transparent;
+}
+
+#inner-box {
+  background-color: transparent;
+}
+
+#entry {
+  background-color: transparent;
+  color: #c0caf5;
+  border-radius: 9px;
+  padding: 7px 12px;
+  margin: 2px 0;
+}
+
+#entry:hover {
+  background-color: #24283b;
+  color: #bb9af7;
+}
+
+#entry:selected {
+  background-color: #24283b;
+  border-left: 3px solid #7aa2f7;
+  color: #7aa2f7;
+}
+
+#text {
+  margin-left: 8px;
+}
+
+#img {
+  margin-right: 4px;
+}

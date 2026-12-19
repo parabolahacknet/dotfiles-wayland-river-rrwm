@@ -1,0 +1,89 @@
+# Paleta Tokyo Night (basada en tu eww.css)
+add_newline = true
+command_timeout = 1000
+
+format = """
+[](#24283b)\
+$os\
+$directory\
+$python\
+$nodejs\
+$rust\
+$c\
+$lua\
+$cmd_duration\
+[](#24283b)
+$character"""
+
+# Icono de Arch en el extremo izquierdo
+[os]
+disabled = false
+style = "bg:#24283b fg:#7aa2f7"
+
+[os.symbols]
+Arch = "󰣇 "
+
+# Directorio actual + iconos según la carpeta
+[directory]
+style = "bg:#24283b fg:#c0caf5"
+format = "[$path ]($style)[$read_only]($read_only_style)"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = "󰌾 "
+read_only_style = "bg:#24283b fg:#f7768e"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Documentos" = "󰈙 "
+"Downloads" = " "
+"Descargas" = " "
+"Music" = " "
+"Música" = " "
+"Pictures" = " "
+"Imágenes" = " "
+"Videos" = " "
+"Vídeos" = " "
+"Desktop" = "󰍹 "
+"Escritorio" = "󰍹 "
+".config" = " "
+"scripts" = " "
+"Projects" = "󰲋 "
+"Proyectos" = "󰲋 "
+
+# Iconos automáticos según el proyecto (sin versión)
+[python]
+symbol = " "
+style = "bg:#24283b fg:#e0af68"
+format = "[$symbol]($style)"
+
+[nodejs]
+symbol = " "
+style = "bg:#24283b fg:#9ece6a"
+format = "[$symbol]($style)"
+
+[rust]
+symbol = " "
+style = "bg:#24283b fg:#ff9e64"
+format = "[$symbol]($style)"
+
+[c]
+symbol = " "
+style = "bg:#24283b fg:#7dcfff"
+format = "[$symbol]($style)"
+
+[lua]
+symbol = " "
+style = "bg:#24283b fg:#7aa2f7"
+format = "[$symbol]($style)"
+
+# Duración de comandos largos
+[cmd_duration]
+min_time = 2000
+style = "bg:#24283b fg:#e0af68"
+format = "[󱦟 $duration ]($style)"
+
+# Símbolo del cursor (cambia de color si el comando anterior falló)
+[character]
+success_symbol = "[❯](bold #7aa2f7)"
+error_symbol = "[❯](bold #f7768e)"
+vimcmd_symbol = "[❮](bold #9ece6a)"

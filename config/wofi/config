@@ -1,0 +1,12 @@
+mode=drun
+allow_images=true
+image_size=24
+insensitive=true
+prompt=Apps
+width=460
+height=340
+location=top
+yoffset=52
+layer=overlay
+hide_scroll=true
+matching=fuzzy
