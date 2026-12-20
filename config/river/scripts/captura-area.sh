@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/bash
 
 directorio="$HOME/Imágenes/Capturas"
 if [ ! -d "$directorio" ]; then
