@@ -8,20 +8,22 @@
 
 ## Software Usado en mi Computadora
 
-| Componente | Software |
+| Descripción | Software |
 |---|---|
 | Protocolo de servidor gráfico | Wayland |
 | Compositor Wayland | River |
 | Gestor de ventanas | rrwm |
-| Barra de estado | eww |
-| Lanzador de aplicaciones | wofi |
-| Notificaciones | mako, libnotify |
 | Gestor de red | iwd |
 | Audio | pipewire, pipewire-pulse, wireplumber |
-| Terminal | kitty |
-| Fuente de iconos | Hack Nerd Font |
-| Capturas de pantalla | wayshot, slurp, wl-clipboard |
 | Brillo | acpilight |
 | Bluetooth | bluez, bluez-utils |
+| Barra de estado | eww |
+| Fuente para iconos | Hack Nerd Font |
+| Lanzador de aplicaciones | wofi |
+| Notificaciones | mako, libnotify |
+| Terminal | kitty |
+| Shell | zsh |
+| Prompt | Startship|
+| Capturas de pantalla | wayshot, slurp, wl-clipboard |
 | Montaje de USB | udisks2, python |
 | Utilidades para scripts | jq |
