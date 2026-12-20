@@ -27,3 +27,18 @@
 | Capturas de pantalla | wayshot, slurp, wl-clipboard |
 | Montaje de USB | udisks2, python |
 | Utilidades para scripts | jq |
+
+
+## Notas de portabilidad
+
+1. En "rrwm.toml", yo uso `variant = "intl"` (Estados Unidos - Internacional).
+
+2. En "rrwm.toml", cambia los valores de las siguientes variables según tus monitores: `mode = "1920x1080@60.000"`, `position={ x="1920", y="0" }`, y `position={ x="0", y="0" }`.
+
+3. En "eww.yuck" cambia los nombres de los monitores por los que uses.
+
+4. El script "eww/scripts/etiquetas.sh" compara los colores #bd93f9 y #6C7086, que DEBEN coincidir con los valores de las variables "focused_style" y "occupied_style" de la sección "[waybar]" en "rrwm.toml".
+
+5. El script "captura-area.sh" y "captura-monitor.sh" guardan las capturas de pantalla en "$HOME/Imágenes/Capturas".
+
+6. El script "eww/scripts/bateria.sh" lee "/sys/class/power_supply/BAT*". En un equipo de escritorio sin batería devolverá 0.
