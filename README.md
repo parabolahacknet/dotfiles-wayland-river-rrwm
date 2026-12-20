@@ -29,7 +29,7 @@
 | Utilidades para scripts | jq |
 
 
-## Notas de portabilidad
+## Notas de Portabilidad
 
 1. En "rrwm.toml", yo uso `variant = "intl"` (Estados Unidos - Internacional).
 
