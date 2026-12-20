@@ -96,7 +96,8 @@ Up = { action = "move", args = ["up"] }
 Down = { action = "move", args = ["down"] }
 
 # Ejecutar software
-s = { action = "shell", cmd = "/home/parabola/.config/river/scripts/captura-area.sh" }
+s = { action = "shell", cmd = "$HOME/.config/river/scripts/captura-area.sh" }
+w = { action = "shell", cmd = "$HOME/.config/river/scripts/cerrar_ventana.sh" }
 
 [keybindings]
 # Control del volumen
@@ -105,8 +106,8 @@ XF86AudioLowerVolume = { action = "shell", cmd = "wpctl set-volume --limit 2.0 @
 # Control del microfono
 XF86AudioMicMute     = { action = "shell", cmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" }
 # Control del brillo
-XF86MonBrightnessUp   = { action = "spawn", args = ["/home/parabola/.config/eww/scripts/brightness-osd.sh", "up"] }
-XF86MonBrightnessDown = { action = "spawn", args = ["/home/parabola/.config/eww/scripts/brightness-osd.sh", "down"] }
+XF86MonBrightnessUp   = { action = "shell", cmd = "$HOME/.config/eww/scripts/cambiar_nivel_brillo.sh up" }
+XF86MonBrightnessDown = { action = "shell", cmd = "$HOME/.config/eww/scripts/cambiar_nivel_brillo.sh down" }
 
 # Cambiar el enfoque entre monitores
 [keybindings.super_alt]
@@ -123,23 +124,23 @@ Left = { action = "move", args = ["left_output"] }
 Right = { action = "move", args = ["right_output"] }
 
 [resize] 
-Left = { action = "shrink_width", unit = "10" }
-Down = { action = "grow_height", unit = "10" }
-Up = { action = "shrink_height", unit = "10" }
-Right = { action = "grow_width", unit = "10" }
+Right = { action = "shrink_width", unit = "10" }
+Up = { action = "grow_height", unit = "10" }
+Down = { action = "shrink_height", unit = "10" }
+Left = { action = "grow_width", unit = "10" }
 Escape = { action = "exit_resize_mode" }
 
 [resize.ctrl]
-Left = { action = "shrink_width", unit = "5"}
+Right = { action = "shrink_width", unit = "5"}
 Down = { action = "grow_height", unit = "5"}
 Up = { action = "shrink_height", unit = "5"}
-Right = { action = "grow_width", unit = "5"}
+Left = { action = "grow_width", unit = "5"}
 
 [resize.alt]
-Left = { action = "move", args = ["left"], unit = "5" }
+Right = { action = "move", args = ["left"], unit = "5" }
 Down = { action = "move", args = ["right"], unit = "5" }
 Up = { action = "move", args = ["up"], unit = "5" }
-Right = { action = "move", args = ["down"], unit = "5" }
+Left = { action = "move", args = ["down"], unit = "5" }
 
 [pointer.alt]
 BTN_LEFT = { action = "move_interactive" }
