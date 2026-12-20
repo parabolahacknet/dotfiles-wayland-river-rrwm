@@ -1,4 +1,5 @@
-#!/usr/bin/env sh
+#!/bin/bash
+
 set -eu
 
 LOCK="/tmp/montar_usb_${UID:-1000}.lock"
@@ -54,7 +55,7 @@ print("\n".join(out))
 ')"
 
 if [ -z "$OPCIONES" ]; then
-  notify-send -t 5000 -u normal "USB" "No hay particiones USB detectadas."
+  notify-send -t 5000 -u normal "USB" "No hay particiones USB detectadas"
   exit 0
 fi
 

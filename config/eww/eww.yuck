@@ -1,20 +1,20 @@
-;; ============================================================
 ;; Barra de estado para River + rrwm en Wayland (monitor HDMI-A-1)
 ;; Flotante, con pildoras compactas, espacios agrupados y colores
-;; individuales por icono.
-;; ============================================================
 
 ;; ---------- Variables ----------
 
 ;; Estado de las 5 etiquetas (stream de rrwm --waybar)
 ;; Devuelve un array JSON: [{"id":1,"estado":"activo"}, ...]
-(deflisten etiquetas :initial "[]" "/home/parabola/.config/eww/scripts/etiquetas.sh")
+(deflisten etiquetas :initial "[]" "$HOME/.config/eww/scripts/etiquetas.sh")
 
 ;; Velocidad de red actual en MiB/s
-(defpoll velocidad_red :interval "2s" "/home/parabola/.config/eww/scripts/velocidad_red.sh")
+(defpoll velocidad_red :interval "2s" "$HOME/.config/eww/scripts/velocidad_red.sh")
+
+;; Estado del adaptador Bluetooth
+(defpoll estado_bluetooth :interval "3s" "$HOME/.config/eww/scripts/bluetooth_estado.sh")
 
 ;; Volumen actual del sink por defecto (PipeWire)
-(defpoll volumen :initial '{"valor":0,"silenciado":false}' :interval "1s" "/home/parabola/.config/eww/scripts/volumen.sh")
+(defpoll volumen :initial '{"valor":0,"silenciado":false}' :interval "1s" "$HOME/.config/eww/scripts/volumen.sh")
 
 ;; Hora actual en formato 24h
 (defpoll hora :interval "1s" "date +%H:%M")
@@ -22,8 +22,11 @@
 ;; Fecha actual (día/mes/año)
 (defpoll fecha :interval "30s" "date '+%d/%m/%Y'")
 
+;; Porcentaje de bateria
+(defpoll bateria :initial "0" :interval "5s" "$HOME/.config/eww/scripts/bateria.sh")
+
 ;; Estado del microfono por defecto ("silenciado" o "activo")
-(defpoll estado_microfono :interval "1s" "/home/parabola/.config/eww/scripts/microfono.sh")
+(defpoll estado_microfono :interval "1s" "$HOME/.config/eww/scripts/microfono.sh")
 
 ;; --- OSD de brillo ---
 (defvar brightness-visible false)
@@ -133,14 +136,32 @@
        :halign "end"
        :hexpand false
 
-    ;; USB: clic abre menu wofi para montar/desmontar
+    ;; Bluetooth
+    (eventbox :class "boton_bluetooth"
+              :cursor "pointer"
+              :halign "end"
+              :hexpand false
+              :tooltip "Bluetooth"
+              :onclick "$HOME/.config/eww/scripts/bluetooth_cambiar_estado.sh"
+      (box :class "pildora metrica metrica_bluetooth"
+           :orientation "h"
+           :spacing 6
+           :space-evenly false
+           :halign "end"
+           :hexpand false
+        (label
+          :class {estado_bluetooth == "Activo" ? "icono icono_bluetooth" : "icono icono_bluetooth_inactivo"}
+          :text {estado_bluetooth == "Activo" ? "" : "󰂲"})
+        (label :class "valor" :text estado_bluetooth)))
+
+    ;; USB
     (eventbox :class "pildora boton_usb"
               :width 40
               :cursor "pointer"
               :halign "end"
               :hexpand false
               :tooltip "Montar / desmontar USB"
-              :onclick "setsid -f /home/parabola/.config/eww/scripts/usb.sh"
+              :onclick "setsid -f $HOME/.config/eww/scripts/usb.sh"
       (box :orientation "h"
            :hexpand true
            :vexpand true
@@ -204,13 +225,23 @@
          :hexpand false
       (label :class "hora" :text hora))
 
+    ;; Bateria: porcentaje
+    (box :class "pildora metrica metrica_bateria"
+         :orientation "h"
+         :spacing 6
+         :space-evenly false
+         :halign "end"
+         :hexpand false
+      (label :class "icono icono_bateria" :text "󰁿")
+      (label :class "valor" :text "${bateria}%"))
+
     ;; Boton de apagado: clic abre menu con wofi
     (eventbox :class "pildora boton_apagado"
               :width 40
               :cursor "pointer"
               :halign "end"
               :hexpand false
-              :onclick "/home/parabola/.config/eww/scripts/menu_apagado.sh"
+              :onclick "setsid -f $HOME/.config/eww/scripts/menu_apagado.sh"
       (box :orientation "h"
            :hexpand true
            :vexpand true
@@ -249,14 +280,13 @@
 ;; ------- Widget de Brillo -------
 
 (defwindow brillo
-  :monitor 0
+  :monitor "eDP-1"
   :geometry (geometry
     :x "0%" :y "10%"
     :width "300px" :height "80px"
     :anchor "center")
   :stacking "overlay"
   :focusable "none"
-  :wm-ignore true
   :namespace "eww-osd"
   (revealer :transition "crossfade" :duration "200ms"
     :reveal brightness-visible

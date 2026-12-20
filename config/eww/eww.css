@@ -78,7 +78,32 @@
 .icono_microfono_silenciado { color: #414868; }
 .icono_volumen { color: #f7768e; }
 .icono_volumen_silenciado { color: #414868; }
+.icono_bateria {
+  color: #e0af68;
+}
 .icono_apagado { color: #ff9e64; }
+
+
+/* Bluetooth */
+.metrica_bluetooth {
+  padding: 3px 14px;
+}
+
+
+/* Bluetooth activo */
+.icono_bluetooth {
+  color: #7aa2f7;
+}
+
+/* Bluetooth inactivo */
+.icono_bluetooth_inactivo {
+  color: #414868;
+}
+
+/* Hover en el boton de Bluetooth */
+.boton_bluetooth:hover .icono {
+  color: #bb9af7;
+}
 
 /* Valor numerico */
 .valor {
@@ -99,6 +124,11 @@
   font-family: "Hack Nerd Font", monospace;
   font-size: 12px;
   color: #c0caf5;
+}
+
+/* Bateria */
+.metrica_bateria {
+  padding: 3px 14px;
 }
 
 /* Etiqueta activa (Pacman): amarillo */

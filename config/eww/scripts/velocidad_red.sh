@@ -1,4 +1,5 @@
-#!/bin/sh
+#!/bin/bash
+
 # Calcula el trafico (cuantos MiB/s estan pasando) por la tarjeta de red cada vez que se ejecuta
 
 # Detectar la primera interfaz inalambrica disponible.
