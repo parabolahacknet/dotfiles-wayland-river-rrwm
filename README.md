@@ -24,6 +24,7 @@
 | Terminal | kitty |
 | Shell | zsh |
 | Prompt | Startship|
+| Administrador de archivos | ranger |
 | Capturas de pantalla | wayshot, slurp, wl-clipboard |
 | Montaje de USB | udisks2, python |
 | Utilidades para scripts | jq |
