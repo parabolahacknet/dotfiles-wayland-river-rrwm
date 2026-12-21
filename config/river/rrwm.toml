@@ -73,6 +73,8 @@ Return = { action = "spawn", args = ["kitty"] }
 d = { action = "spawn", args = ["wofi", "--show", "drun"] }
 # Cerrar ultima notificacion
 n = { action = "spawn", args = ["makoctl", "dismiss"] }
+# Capturar pantalla del monitor enfocado
+s = { action = "shell", cmd = "$HOME/.config/river/scripts/captura-monitor.sh" }
 
 [keybindings.super_shift]
 # Alternar el enfoque entre ventanas flotantes y en mosaico

@@ -1,0 +1,76 @@
+;; -*- lexical-binding: t; -*-
+
+;; Idioma
+(set-language-environment "Spanish")
+
+;; # Gestor de paquetes y repositorios
+(require 'package)
+(setq package-archives
+      '(("gnu"    . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+        ("melpa"  . "https://melpa.org/packages/")))
+(package-initialize)
+
+;; Forzar la descarga de índices si aún no existen
+(unless package-archive-contents
+  (package-refresh-contents))
+
+;; Instalar use-package si no está disponible
+(unless (package-installed-p 'use-package)
+  (package-refresh-contents)
+  (package-install 'use-package))
+
+(require 'use-package)
+(setq use-package-always-ensure t)
+
+;; # LSP Mode (cliente LSP) y servidor clangd
+(use-package lsp-mode
+  :init
+  ;; Establecer la ruta de clangd ANTES de cargar lsp-mode
+  (setq lsp-clients-clangd-executable "/usr/bin/clangd")
+  :hook (c-mode . lsp-deferred)
+  :commands (lsp lsp-deferred)
+  :config
+  (setq lsp-idle-delay 0.5)
+  (setq lsp-enable-snippet t)
+  ;; Usar Flycheck como proveedor de diagnósticos
+  (setq lsp-diagnostics-provider :flycheck))
+
+;; # Interfaz de usuario de LSP (lsp-ui)
+(use-package lsp-ui
+  :hook (lsp-mode . lsp-ui-mode)
+  :config
+  (setq lsp-ui-doc-enable t)
+  (setq lsp-ui-sideline-enable t)
+  (setq lsp-ui-sideline-show-diagnostics t))
+
+;; # Motor de autocompletado (company-mode)
+(use-package company
+  :hook (lsp-mode . company-mode)
+  :config
+  (setq company-minimum-prefix-length 1)
+  (setq company-idle-delay 0.1))
+
+;; # Diagnósticos (Flycheck) con activación automática global
+(use-package flycheck
+  :init
+  ;; Registrar la activación global al terminar la inicialización
+  (add-hook 'after-init-hook #'global-flycheck-mode)
+  :config
+  (setq flycheck-check-syntax-automatically '(save mode-enabled)))
+
+;; # Configuración específica para C
+(add-to-list 'auto-mode-alist '("\\.c\\'" . c-mode))
+(add-to-list 'auto-mode-alist '("\\.h\\'" . c-mode))
+
+(add-hook 'c-mode-hook
+          (lambda ()
+            (setq c-default-style "linux")
+            (setq c-basic-offset 4)))
+
+;; # Otras utilidades
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+(add-hook 'shell-mode-hook 'ansi-color-for-comint-mode-on)
+
+(provide '.emacs)

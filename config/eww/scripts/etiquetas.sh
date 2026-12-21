@@ -1,6 +1,6 @@
 #!/bin/bash
-# Lee el stream de `rrwm --waybar` (tags del monitor enfocado)
-# y lo convierte en un array JSON plano de 10 etiquetas.
+
+# Lee el stream de `rrwm --waybar` (tags del monitor enfocado) y lo convierte en un array JSON plano de 10 etiquetas
 # Salida por linea: [{"id":1,"estado":"activo"}, ...]
 
 rrwm --waybar | jq --unbuffered -c '
