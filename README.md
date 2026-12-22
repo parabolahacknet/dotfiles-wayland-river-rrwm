@@ -43,4 +43,4 @@
 
 5. El script "captura-area.sh" y "captura-monitor.sh" guardan las capturas de pantalla en "$HOME/Imágenes/Capturas".
 
-6. El script "eww/scripts/bateria.sh" lee "/sys/class/power_supply/BAT*". En un equipo de escritorio sin batería devolverá 0.
+6. El script "eww/scripts/bateria.sh" lee "/sys/class/power_supply/BAT*". En una computadora sin batería devolverá 0.
