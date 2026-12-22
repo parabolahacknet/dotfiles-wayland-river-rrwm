@@ -28,6 +28,7 @@
 | Capturas de pantalla | wayshot, slurp, wl-clipboard |
 | Montaje de USB | udisks2, python |
 | Utilidades para scripts | jq |
+| Editor de código | GNU Emacs |
 
 
 ## Notas de Portabilidad
