@@ -6,7 +6,7 @@
 ### Monitor 2 (HDMI-A-1)
 <img width="1920" height="1080" alt="captura-20261220-175149" src="https://github.com/user-attachments/assets/45a36c44-3b36-4eb6-8ba4-62ae06e9447d" />
 
-### GNU Emacs
+### GNU Emacs (CLI)
 <img width="1920" height="1080" alt="captura-20261222-233134" src="https://github.com/user-attachments/assets/a2073ac8-860d-4f03-b95f-dcc01de91ca4" />
 
 
