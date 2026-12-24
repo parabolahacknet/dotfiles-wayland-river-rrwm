@@ -22,6 +22,7 @@ if [[ -z "$INSIDE_EMACS" ]]; then
   alias ll='lsd -la'
   alias la='lsd -a'
   alias lt='lsd --tree'
+  alias cat='bat --paging=never --style=plain'
 fi
 
 # Plugins (Arch Linux)
@@ -39,6 +40,9 @@ export EDITOR="emacs -nw"
 
 # Cambiar el editor de texto por defecto de sudoedit
 export SUDO_EDITOR="emacs -nw"
+
+# Cargo
+export PATH="$HOME/.cargo/bin:$PATH"
 
 emacs() {
   # Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
