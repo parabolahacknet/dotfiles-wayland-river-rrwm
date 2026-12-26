@@ -3,7 +3,10 @@
 ;; # Idioma
 (set-language-environment "Spanish")
 
-;; # Ocultar la barra
+;; # Codificación UTF-8 para nombres de archivo
+(setq file-name-coding-system 'utf-8)
+
+;; # Ocultar la barra de menú
 (menu-bar-mode -1)
 
 ;; # Gestor de paquetes y repositorios
@@ -24,16 +27,15 @@
 (require 'use-package)
 (setq use-package-always-ensure t)
 
-;; # Tema Catppuccin (sabor Latte)
+;; # Tema Catppuccin (Latte)
 (use-package catppuccin-theme
   :config
   (setq catppuccin-flavor 'latte)
   (load-theme 'catppuccin :no-confirm))
 
-;; # Resaltado de línea actual (tono suave estilo Latte)
+;; # Resaltado de línea actual
 (global-hl-line-mode 1)
 (with-eval-after-load 'catppuccin-theme
-  ;; #eff1f5 es Base en Latte; si en CLI se funde con el fondo, prueba #e6e9ef (Mantle)
   (set-face-attribute 'hl-line nil :background "#eff1f5" :extend t))
 
 ;; # Paréntesis y sintaxis
@@ -44,6 +46,16 @@
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
 
+;; # Resaltado de bloque y llaves emparejadas (C y C#)
+(use-package hl-block-mode
+  :commands (hl-block-mode)
+  :config
+  (setq hl-block-bracket "{")
+  (setq hl-block-single-level t)
+  (setq hl-block-style 'bracket)
+  (setq hl-block-delay 0.1)
+  :hook ((c-mode csharp-mode csharp-ts-mode) . hl-block-mode))
+
 ;; # Dependencias del dashboard
 (use-package page-break-lines
   :hook (dashboard-mode . page-break-lines-mode))
@@ -52,7 +64,7 @@
   :custom
   (nerd-icons-font-family "Hack Nerd Font"))
 
-;; # Dashboard de inicio (con arte 256-color XTerm de GNU)
+;; # Dashboard de inicio
 (require 'ansi-color)
 
 (defun my/dashboard-apply-xterm-ansi ()
@@ -62,16 +74,13 @@
                                  "*dashboard*"))))
     (with-current-buffer buf
       (let ((inhibit-read-only t))
-        ;; 1. Convierte códigos ANSI a colores reales
         (ansi-color-apply-on-region (point-min) (point-max))
-        ;; 2. Calcula el margen para centrar un arte de ~72 columnas
         (let* ((banner-width 72)
                (pad (max 0 (/ (- (window-body-width) banner-width) 2)))
                (spaces (make-string pad ?\s)))
           (when (> pad 0)
             (save-excursion
               (goto-char (point-min))
-              ;; Aplica el margen solo mientras no lleguemos al título
               (while (and (not (eobp))
                           (not (looking-at-p ".*Bienvenido a GNU Emacs")))
                 (unless (looking-at-p "^$")
@@ -86,66 +95,59 @@
   (dashboard-icon-type 'nerd-icons)
   (dashboard-set-heading-icons t)
   (dashboard-set-file-icons t)
-  ;; Desactivado para no descuadrar secuencias ANSI ni líneas largas
   (dashboard-center-content nil)
-
-  ;; Arte 256-color XTerm descargado de https://www.gnu.org/graphics/agnuheadterm-xterm.txt
   (dashboard-startup-banner (expand-file-name "agnuheadterm-xterm.txt" user-emacs-directory))
-
   (dashboard-banner-logo-title "Bienvenido a GNU Emacs")
   (dashboard-set-init-info t)
-
   (dashboard-items '((recents . 10)
                      (bookmarks . 5)
                      (projects . 5)))
-
   (dashboard-set-footer t)
   (dashboard-footer-messages
    '("¡Feliz hacking!"
      "Emacs: el editor extensible y autodocumentado."
      "Bienvenido a tu configuración personal.")))
 
-;; # Forzar el refresco del dashboard tras el arranque y pintar/centrar ANSI
-;;    (soluciona el buffer vacío en modo terminal)
 (add-hook 'after-init-hook
           (lambda ()
             (dashboard-refresh-buffer)
             (my/dashboard-apply-xterm-ansi)))
 
-;; # LSP Mode (cliente LSP) y servidor clangd
-(use-package lsp-mode
-  :init
-  (setq lsp-clients-clangd-executable "/usr/bin/clangd")
-  :hook (c-mode . lsp-deferred)
-  :commands (lsp lsp-deferred)
-  :config
-  (setq lsp-idle-delay 0.5)
-  (setq lsp-enable-snippet t)
-  (setq lsp-diagnostics-provider :flycheck))
-
-;; # Interfaz de usuario de LSP (lsp-ui)
-(use-package lsp-ui
-  :hook (lsp-mode . lsp-ui-mode)
-  :config
-  (setq lsp-ui-doc-enable t)
-  (setq lsp-ui-sideline-enable t)
-  (setq lsp-ui-sideline-show-diagnostics t))
-
-;; # Motor de autocompletado (company-mode)
-(use-package company
-  :hook (lsp-mode . company-mode)
-  :config
-  (setq company-minimum-prefix-length 1)
-  (setq company-idle-delay 0.1))
-
-;; # Diagnósticos (Flycheck)
+;; # Diagnósticos (Flycheck) -- cargado antes de lsp-mode
 (use-package flycheck
   :init
   (add-hook 'after-init-hook #'global-flycheck-mode)
   :config
   (setq flycheck-check-syntax-automatically '(save mode-enabled)))
 
-;; # Configuración específica para C
+;; # LSP Mode (cliente LSP) y servidores
+(use-package lsp-mode
+  :init
+  (setq lsp-clients-clangd-executable "/usr/bin/clangd")
+  ;; Usar el binario csharp-ls del PATH, no como 'dotnet tool'
+  (setq lsp-csharp-csharpls-use-dotnet-tool nil)
+  :hook (c-mode . lsp-deferred)
+  :commands (lsp lsp-deferred)
+  :config
+  ;; Mapear csharp-ts-mode al lenguaje csharp de LSP
+  (add-to-list 'lsp-language-id-configuration '(csharp-ts-mode . "csharp"))
+  (setq lsp-idle-delay 0.5)
+  ;; Desactivar autocompletado y popups automáticos de LSP
+  (setq lsp-completion-enable nil)
+  (setq lsp-enable-snippet nil)
+  (setq lsp-signature-auto-activate nil)
+  (setq lsp-eldoc-enable-hover nil)
+  ;; Diagnósticos mediante Flycheck
+  (setq lsp-diagnostics-provider :flycheck))
+
+;; # Interfaz de usuario de LSP (lsp-ui) sin menús flotantes
+(use-package lsp-ui
+  :hook (lsp-mode . lsp-ui-mode)
+  :config
+  (setq lsp-ui-doc-enable nil)
+  (setq lsp-ui-sideline-enable nil))
+
+;; # Configuración para C
 (add-to-list 'auto-mode-alist '("\\.c\\'" . c-mode))
 (add-to-list 'auto-mode-alist '("\\.h\\'" . c-mode))
 
@@ -154,22 +156,53 @@
             (setq c-default-style "linux")
             (setq c-basic-offset 4)))
 
+;; # Configuración específica para C#
+(setq treesit-language-source-alist
+      '((c-sharp "https://github.com/tree-sitter/tree-sitter-c-sharp"
+                 :commit "362a8a41b265056592a0c3771664a21d23a71392")))
+(setq treesit-font-lock-level 4)
+(add-to-list 'major-mode-remap-alist '(csharp-mode . csharp-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.cs\\'" . csharp-mode))
+
+;; # Indentación para C# (4 espacios, sin tabuladores)
+(defun my/csharp-mode-setup ()
+  (setq indent-tabs-mode nil)
+  (setq c-basic-offset 4))
+
+(add-hook 'csharp-mode-hook #'my/csharp-mode-setup)
+(add-hook 'csharp-ts-mode-hook #'my/csharp-mode-setup)
+
+;; # Inicio condicional de LSP para C# (solo si hay .csproj o .sln)
+(defun my/find-dotnet-project-root (&optional dir)
+  "Devuelve el directorio del proyecto .NET (.csproj o .sln) más cercano, o nil."
+  (let ((dir (expand-file-name (or dir default-directory))))
+    (catch 'found
+      (while t
+        (when (directory-files dir nil "\\`[^#].*\\.\\(?:csproj\\|sln\\)\\'" t)
+          (throw 'found dir))
+        (let ((parent (file-name-directory (directory-file-name dir))))
+          (if (equal parent dir)
+              (throw 'found nil)
+            (setq dir parent)))))))
+
+(defun my/csharp-lsp-maybe-start ()
+  "Inicia lsp-deferred solo si el archivo pertenece a un proyecto .NET."
+  (when (my/find-dotnet-project-root)
+    (lsp-deferred)))
+
+(add-hook 'csharp-mode-hook #'my/csharp-lsp-maybe-start)
+(add-hook 'csharp-ts-mode-hook #'my/csharp-lsp-maybe-start)
+
 ;; # Otras utilidades
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (add-hook 'shell-mode-hook 'ansi-color-for-comint-mode-on)
 
 (provide '.emacs)
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(catppuccin-theme company dashboard flycheck lsp-ui nerd-icons
-		      page-break-lines rainbow-delimiters)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+   '(catppuccin-theme dashboard flycheck hl-block-mode lsp-mode lsp-ui
+                      nerd-icons page-break-lines rainbow-delimiters)))
+
+(custom-set-faces)
