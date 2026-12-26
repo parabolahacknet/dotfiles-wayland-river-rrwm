@@ -4,7 +4,7 @@
 
 /* Barra flotante exterior. */
 .barra {
-  background-color: #1a1b26;
+  background-color: transparent;
   border-radius: 12px;
   padding: 3px 6px;
   font-family: "Hack Nerd Font", monospace;
