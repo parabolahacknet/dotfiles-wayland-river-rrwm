@@ -16,18 +16,29 @@ autoload -Uz compinit
 compinit
 
 # Alias
-# ~/.zshrc
 if [[ -z "$INSIDE_EMACS" ]]; then
-  alias ls='lsd'
-  alias ll='lsd -la'
-  alias la='lsd -a'
-  alias lt='lsd --tree'
-  alias cat='bat --paging=never --style=plain'
+    alias ls='lsd'
+    alias ll='lsd -la'
+    alias la='lsd -a'
+    alias lt='lsd --tree'
 fi
 
-# Plugins (Arch Linux)
-[[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
-  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# En Arch Linux es bat
+if command -v bat &>/dev/null; then
+    alias cat='bat --paging=never --style=plain'
+# En Kali Linux es batcat
+elif command -v batcat &>/dev/null; then
+    alias cat='batcat --paging=never --style=plain'
+fi
+
+# Plugins para zsh
+# Ruta en Arch Linux
+if [[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Ruta en Kali Linux
+elif [[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # Starship
 # Iniciar Starship solo si no estamos bajo el shell interno de Emacs
@@ -45,19 +56,27 @@ export SUDO_EDITOR="emacs -nw"
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Agregar las herramientas del SDK de .NET Core
-export PATH="$PATH:/home/parabola/.dotnet/tools"
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 emacs() {
-  # Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
-  kitten @ set-colors background=white foreground=black
-
-  # Lanza Emacs en modo terminal, pasando todos los argumentos
-  command emacs -nw "$@"
-
-  # Al salir, restaura los colores originales de Kitty
-  kitten @ set-colors --reset
+    if [[ -n "$KITTY_WINDOW_ID" ]]; then
+	# Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
+	kitten @ set-colors background=white foreground=black
+	# Lanza Emacs en modo terminal, pasando todos los argumentos
+	command emacs -nw "$@"
+	# Al salir, restaura los colores originales de Kitty
+	kitten @ set-colors --reset
+    else
+	# Lanza Emacs en modo terminal, pasando todos los argumentos
+	command emacs -nw "$@"
+    fi
 }
 
 # syntax-highlighting siempre al final
-[[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Ruta en Arch Linux
+if [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Ruta en Kali Linux
+elif [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
