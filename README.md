@@ -10,7 +10,7 @@
 <img width="1920" height="1080" alt="captura-20261222-233134" src="https://github.com/user-attachments/assets/a2073ac8-860d-4f03-b95f-dcc01de91ca4" />
 
 
-## Software Usado en mi Computadora
+## Software usado en mi Computadora
 
 | Descripción | Software |
 |---|---|
