@@ -23,6 +23,7 @@ style = "bg:#24283b fg:#7aa2f7"
 [os.symbols]
 Arch = "󰣇 "
 Kali = " "
+
 # Directorio actual + iconos según la carpeta
 [directory]
 style = "bg:#24283b fg:#c0caf5"
