@@ -55,8 +55,11 @@ export SUDO_EDITOR="emacs -nw"
 # Cargo
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# Agregar las herramientas del SDK de .NET Core
+# Agregar las herramientas del SDK de .NET Core en Arch Linux (incluye el comando "dotnet")
 export PATH="$PATH:$HOME/.dotnet/tools"
+
+# Agregar el comando "dotnet" en Kali Linux 
+export PATH="$PATH:$HOME/.dotnet"
 
 emacs() {
     if [[ -n "$KITTY_WINDOW_ID" ]]; then
