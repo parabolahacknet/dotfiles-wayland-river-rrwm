@@ -35,7 +35,25 @@
 | Editor de código | GNU Emacs |
 | Navegador | Icecat |
 
+## Paquetes Necesarios para usar mi Configuración de Emacs
 
+Dependencias en Arch Linux:
+
+  `sudo pacman -S git clang base-devel dotnet-sdk`
+
+Dependencias en Kali Linux:
+
+  `sudo apt install git clang build-essential dotnet-sdk`
+  
+
+Para que funcione el archivo de configuración de Emacs (.emacs) se deben instalar los siguientes paquetes:
+
+  1. Instalar la gramática de C#: `M-x treesit-install-language-grammar` (Nota: Es necesario tener "git" y un compilador de C ("gcc" o "clang"))
+
+  2. Instalar "csharp-ls": `dotnet tool install -g csharp-ls`
+
+  3. Instalar la fuente "Hack Nerd Font"
+   
 ## Notas de Portabilidad
 
 1. En "rrwm.toml", yo uso `variant = "intl"` (Estados Unidos - Internacional).
