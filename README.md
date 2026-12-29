@@ -60,26 +60,27 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
    ```
 
 2. Instalar dotnet:
-   1. Descargar el script de instalación oficial de dotnet:
+
+   a. Descargar el script de instalación oficial de dotnet:
       ```bash
       wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
       ```
-   2. Dar permiso de ejecución al script descargado:
+   b. Dar permiso de ejecución al script descargado:
       ```bash
       chmod +x dotnet-install.sh
       ```
-   3. Instalar la versión más reciente del SDK:
+   c. Instalar la versión más reciente del SDK:
       ```bash
       ./dotnet-install.sh --version latest
       ```
-   4. Añadir al PATH (en "~/.zshrc"):
+   d. Añadir al PATH (en "~/.zshrc"):
       ```bash
       export DOTNET_ROOT="$HOME/.dotnet"
       export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools"
       ```
 
    Fuente: https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#scripted-install
-
+   
 3. Instalar "csharp-ls":
    ```bash
    dotnet tool install -g csharp-ls
