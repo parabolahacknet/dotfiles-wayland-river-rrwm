@@ -73,7 +73,7 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
       ```bash
       ./dotnet-install.sh --version latest
       ```
-   d. Añadir al PATH en el archivo "~/.zshrc":
+   d. Editar el archivo "~/.zshrc" para añadir las siguientes rutas al PATH:
       ```bash
       export DOTNET_ROOT="$HOME/.dotnet"
       export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools"
