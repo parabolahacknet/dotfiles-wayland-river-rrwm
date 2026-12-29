@@ -16,13 +16,13 @@ focus_at_startup = "true"
 mode = "1920x1080@60.000" 
 scale = "1"
 transform = "normal" 
-position={ x="1920", y="0" }
+position = { x="1920", y="0" }
 
 [output.eDP-1]
 mode = "1920x1080@60.000"
 scale = "1"
 transform = "normal"
-position={ x="0", y="0" }
+position = { x="0", y="0" }
 
 [animations]
 enable = "true"
@@ -62,7 +62,7 @@ f = { action = "toggle_fullscreen" }
 9 = { action = "focus", args = ["9"] }
 0 = { action = "focus", args = ["10"] }
 
-# Cambiar el enfoque Arriba/Abajo/Izquierda/Derecha cruzando automáticamente los límites de las etiquetas
+# Cambiar el enfoque Arriba/Abajo/Izquierda/Derecha cruzando automáticamente los lí­mites de las etiquetas
 Left = { action = "focus", args = ["left"] }
 Right = { action = "focus", args = ["right"] }
 Up = { action = "focus", args = ["up"] }
@@ -75,6 +75,20 @@ d = { action = "spawn", args = ["wofi", "--show", "drun"] }
 n = { action = "spawn", args = ["makoctl", "dismiss"] }
 # Capturar pantalla del monitor enfocado
 s = { action = "shell", cmd = "$HOME/.config/river/scripts/captura-monitor.sh" }
+
+# Mover ventanas entre monitores
+[keybindings.super_ctrl]
+Up = { action = "move", args = ["up_output"] }
+Down = { action = "move", args = ["down_output"] }
+Left = { action = "move", args = ["left_output"] }
+Right = { action = "move", args = ["right_output"] }
+
+# Cambiar el enfoque entre monitores
+[keybindings.super_alt]
+Up = { action = "focus", args = ["up_output"] }
+Down = { action = "focus", args = ["down_output"] }
+Left = { action = "focus", args = ["left_output"] }
+Right = { action = "focus", args = ["right_output"] }
 
 [keybindings.super_shift]
 # Alternar el enfoque entre ventanas flotantes y en mosaico
@@ -91,7 +105,7 @@ space = { action = "switch_focus_between_floating_and_tiling" }
 9 = { action = "move", args = ["9"] }
 0 = { action = "move", args = ["10"] }
 
-# Mover la ventana Arriba/Abajo/Izquierda/Derecha, cruzando automáticamente los límites de las etiquetas
+# Mover la ventana Arriba/Abajo/Izquierda/Derecha, cruzando automáticamente los lí­mites de las etiquetas
 Left = { action = "move", args = ["left"] }
 Right = { action = "move", args = ["right"] }
 Up = { action = "move", args = ["up"] }
@@ -106,43 +120,29 @@ w = { action = "shell", cmd = "$HOME/.config/river/scripts/cerrar_ventana.sh" }
 XF86AudioRaiseVolume = { action = "shell", cmd = "wpctl set-volume --limit 2.0 @DEFAULT_AUDIO_SINK@ 0.1+" }
 XF86AudioLowerVolume = { action = "shell", cmd = "wpctl set-volume --limit 2.0 @DEFAULT_AUDIO_SINK@ 0.1-" }
 # Control del microfono
-XF86AudioMicMute     = { action = "shell", cmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" }
+XF86AudioMicMute = { action = "shell", cmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" }
 # Control del brillo
-XF86MonBrightnessUp   = { action = "shell", cmd = "$HOME/.config/eww/scripts/cambiar_nivel_brillo.sh up" }
+XF86MonBrightnessUp = { action = "shell", cmd = "$HOME/.config/eww/scripts/cambiar_nivel_brillo.sh up" }
 XF86MonBrightnessDown = { action = "shell", cmd = "$HOME/.config/eww/scripts/cambiar_nivel_brillo.sh down" }
 
-# Cambiar el enfoque entre monitores
-[keybindings.super_alt]
-Up = { action = "focus", args = ["up_output"] }
-Down = { action = "focus", args = ["down_output"] }
-Left = { action = "focus", args = ["left_output"] }
-Right = { action = "focus", args = ["right_output"] }
-
-# Mover ventanas entre monitores
-[keybindings.super_ctrl]
-Up = { action = "move", args = ["up_output"] }
-Down = { action = "move", args = ["down_output"] }
-Left = { action = "move", args = ["left_output"] }
-Right = { action = "move", args = ["right_output"] }
-
 [resize] 
-Right = { action = "shrink_width", unit = "10" }
-Up = { action = "grow_height", unit = "10" }
-Down = { action = "shrink_height", unit = "10" }
-Left = { action = "grow_width", unit = "10" }
+Left = { action = "shrink_width", unit = "10" }
+Down = { action = "grow_height", unit = "10" }
+Up = { action = "shrink_height", unit = "10" }
+Right = { action = "grow_width", unit = "10" }
 Escape = { action = "exit_resize_mode" }
 
 [resize.ctrl]
-Right = { action = "shrink_width", unit = "5"}
-Down = { action = "grow_height", unit = "5"}
-Up = { action = "shrink_height", unit = "5"}
-Left = { action = "grow_width", unit = "5"}
+Left = { action = "shrink_width", unit = "20"}
+Down = { action = "grow_height", unit = "20"}
+Up = { action = "shrink_height", unit = "20"}
+Right = { action = "grow_width", unit = "20"}
 
 [resize.alt]
-Right = { action = "move", args = ["left"], unit = "5" }
-Down = { action = "move", args = ["right"], unit = "5" }
-Up = { action = "move", args = ["up"], unit = "5" }
-Left = { action = "move", args = ["down"], unit = "5" }
+Left = { action = "move", args = ["left"], unit = "30" }
+Down = { action = "move", args = ["down"], unit = "30" }
+Up = { action = "move", args = ["up"], unit = "30" }
+Right = { action = "move", args = ["right"], unit = "30" }
 
 [pointer.alt]
 BTN_LEFT = { action = "move_interactive" }
