@@ -86,7 +86,7 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
    dotnet tool install -g csharp-ls
    ```
 
-4. Instalar la fuente "Hack Nerd Font"
+4. Instalar la fuente "Hack Nerd Font".
 
 ## Notas de Portabilidad
 
@@ -102,7 +102,7 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
 
 6. El script "eww/scripts/bateria.sh" lee "/sys/class/power_supply/BAT*". En una computadora sin batería devolverá 0.
 
-7. El archivo de configuración de Emacs (".emacs") llama al archivo "agnuheadterm-xterm.txt" en el directorio ".emacs.d"
+7. El archivo de configuración de Emacs (".emacs") llama al archivo "agnuheadterm-xterm.txt" en el directorio ".emacs.d".
 
 > [!WARNING]
 > Si los colores #bd93f9 y #6C7086 no coinciden con los valores de "focused_style" y "occupied_style" en "rrwm.toml", las etiquetas del script no funcionarán correctamente.
