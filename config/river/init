@@ -4,13 +4,15 @@
 rrwm &
 
 #------- Entorno Wayland para systemd / D-Bus (mako, portales, etc)
-systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP
+# Para poder compatir pantalla
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=river
+systemctl --user restart xdg-desktop-portal
+systemctl --user restart xdg-desktop-portal-wlr
 
 #------- Fondo de pantalla
 # Esperar un momento a que las salidas (outputs) estén listas
 sleep 2
-swaybg -o HDMI-A-1 -i $HOME/Fondos/BlackArch00.png -m fill -o eDP-1 -c c4ffeb -i $HOME/Fondos/monika00.jpg -m fit &
+swaybg -o HDMI-A-1 -c ffffff -i $HOME/Fondos/gnu+freedo-logo+text.svg -m fit -o eDP-1 -c c4ffeb -i $HOME/Fondos/monika00.jpg -m fit &
 
 #------- Widgets
 eww daemon &
