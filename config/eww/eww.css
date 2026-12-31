@@ -1,216 +1,298 @@
-* {
-  all: unset;
+/* Heredar a los demás estilos */
+*
+{
+    all: unset;
+    font-family: "Hack Nerd Font", monospace;
+    font-size: 12px;
 }
 
-/* Barra flotante exterior. */
-.barra {
-  background-color: transparent;
-  border-radius: 12px;
-  padding: 3px 6px;
-  font-family: "Hack Nerd Font", monospace;
-  font-size: 12px;
-  color: #c0caf5;
+/* Barra flotante exterior */
+.barra
+{
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 3px 6px;
 }
 
-/* Pildora base: fondo ligeramente distinto al de la barra */
-/* para que las pildoras se distingan entre si. */
-.pildora {
-  background-color: #24283b;
-  border-radius: 9px;
-  padding: 3px 12px;
-  color: #c0caf5;
+/* Pildora (contenedor rectangular) */
+.pildora
+{
+    background-color: #eff1f5;
+    border-radius: 9px;
+    padding: 3px 12px;
 }
 
-/* Arch */
-.boton_arch {
-  padding: 3px 28px;
+/* Configuración general para iconos */
+.icono
+{
+    font-size: 22px;
 }
 
-/* CPU */
-.metrica_cpu {
+/* Valor numerico y texto en las pildoras */
+.valor
+{    
+    color: #9ca0b0;
+}
+
+
+/*============= Menú de Aplicaciones ============= */
+.boton_arch
+{
+    padding: 3px 28px;
+}
+
+.icono_arch
+{
+    color: #1e66f5;
+}
+
+.boton_arch:hover .icono_arch
+{
+    color: #bb9af7;
+}
+
+/*============= CPU ============= */
+.metrica_cpu
+{
+    padding: 3px 14px;
+}
+
+.icono_cpu
+{
+    color: #40a02b;
+}
+
+/*============= Disco ============= */
+.metrica_disco
+{
+    padding: 3px 14px;
+}
+
+.icono_disco
+{
+    color: #df8e1d;
+}
+
+/*============= RAM ============= */
+.metrica_ram
+{
+    padding: 3px 14px;
+}
+
+.icono_ram
+{
+    color: #bb9af7;
+}
+
+/*============= WiFi ============= */
+.metrica_wifi
+{
+    padding: 3px 14px;
+}
+
+.icono_wifi
+{
+    color: #7dcfff;
+}
+
+/*============= Espacios de Trabajo ============= */
+.seccion_espacios
+{
+    padding: 3px 30px;
+}
+
+/* Etiqueta activa (Pacman) */
+.etiqueta_activa
+{
+    font-size: 20px;
+    color: #df8e1d;
+}
+
+/* Etiqueta ocupada (fantasma) */
+.etiqueta_ocupada
+{
+    font-size: 16px;
+    color: #1e66f5;
+}
+
+/* Etiqueta vacia (circulo) */
+.etiqueta_vacia
+{
+    font-size: 15px;
+    color: #6c6f85;
+}
+
+/*============= Bluetooth ============= */
+.metrica_bluetooth
+{
   padding: 3px 14px;
 }
 
-/* Disco */
-.metrica_disco {
-  padding: 3px 14px;
+.icono_bluetooth
+{
+    color: #1e66f5;
 }
 
-/* RAM */
-.metrica_ram {
-  padding: 3px 14px;
+.boton_bluetooth:hover .icono_bluetooth
+{
+  color: #d20f39;
 }
 
-/* WiFi */
-.metrica_wifi {
-  padding: 3px 14px;
+.icono_bluetooth_inactivo
+{
+    color: #d20f39;
 }
 
-/* Volumen */
-.metrica_volumen {
-  padding: 3px 14px;
+.boton_bluetooth:hover .icono_bluetooth_inactivo
+{
+  color: #1e66f5;
 }
 
-/* Espacios de trabajo */
-.seccion_espacios {
-  padding: 3px 30px;
+/*============= USB ============= */
+.icono_usb
+{
+    color: #2ac3de;
 }
 
-/* Boton de apagado: un poco mas ancho. */
-.boton_apagado {
-  padding: 3px 28px;
+.boton_usb:hover .icono_usb
+{
+    color: #bb9af7;
 }
 
-/* Icono generico. */
-.icono {
-  font-family: "Hack Nerd Font";
-  font-size: 20px;
+/*============= Micrófono ============= */
+.icono_microfono
+{
+    color: #9ece6a;
 }
 
-/* Colores individuales por icono. */
-.icono_arch { color: #7aa2f7; }
-.icono_cpu { color: #9ece6a; }
-.icono_disco { color: #e0af68; }
-.icono_ram { color: #bb9af7; }
-.icono_wifi { color: #7dcfff; }
-.icono_usb { color: #2ac3de; }
-.icono_microfono { color: #9ece6a; }
-.icono_microfono_silenciado { color: #414868; }
-.icono_volumen { color: #f7768e; }
-.icono_volumen_silenciado { color: #414868; }
-.icono_bateria {
-  color: #e0af68;
-}
-.icono_apagado { color: #ff9e64; }
-
-
-/* Bluetooth */
-.metrica_bluetooth {
-  padding: 3px 14px;
+.boton_microfono:hover .icono_microfono
+{
+    color: #d20f39;
 }
 
-
-/* Bluetooth activo */
-.icono_bluetooth {
-  color: #7aa2f7;
+.icono_microfono_silenciado
+{
+    color: #d20f39;
 }
 
-/* Bluetooth inactivo */
-.icono_bluetooth_inactivo {
-  color: #414868;
+.boton_microfono:hover .icono_microfono_silenciado
+{
+    color: #40a02b;
 }
 
-/* Hover en el boton de Bluetooth */
-.boton_bluetooth:hover .icono {
-  color: #bb9af7;
+/*============= Volumen ============= */
+.metrica_volumen
+{
+    padding: 3px 14px;
 }
 
-/* Valor numerico */
-.valor {
-  font-family: "Hack Nerd Font", monospace;
-  font-size: 12px;
-  color: #c0caf5;
+.icono_volumen
+{
+    color: #ea76cb;
 }
 
-/* Fecha actual */
-.fecha {
-  font-family: "Hack Nerd Font", monospace;
-  font-size: 12px;
-  color: #c0caf5;
+.boton_volumen:hover .icono_volumen
+{
+    color: #d20f39;
 }
 
-/* Hora actual */
-.hora {
-  font-family: "Hack Nerd Font", monospace;
-  font-size: 12px;
-  color: #c0caf5;
+.icono_volumen_silenciado
+{
+    color: #d20f39;
 }
 
-/* Bateria */
-.metrica_bateria {
-  padding: 3px 14px;
+.boton_volumen:hover .icono_volumen_silenciado
+{
+    color: #ea76cb;
 }
 
-/* Etiqueta activa (Pacman): amarillo */
-.etiqueta_activa {
-  color: #e0af68;
-  font-size: 20px;
+/*============= Fecha ============= */
+.fecha
+{
+    color: #7287fd;
 }
 
-/* Etiqueta ocupada (fantasma): azul. */
-.etiqueta_ocupada {
-  color: #7aa2f7;
-  font-size: 16px;
+/*============= Hora ============= */
+.hora
+{
+    color: #209fb5;
 }
 
-/* Etiqueta vacia (circulo): gris. */
-.etiqueta_vacia {
-  color: #414868;
-  font-size: 15px;
+/*============= Batería ============= */
+.metrica_bateria
+{
+    padding: 3px 14px;
 }
 
-/* Hover en botones de icono. */
-.boton_arch:hover .icono_arch {
-  color: #bb9af7;
+.icono_bateria
+{
+    color: #e0af68;
 }
 
-.boton_usb:hover .icono_usb {
-  color: #bb9af7;
+/*============= Encendido/Apagado ============= */
+.boton_apagado
+{
+    padding: 3px 28px;
 }
 
-.boton_microfono:hover .icono {
-  color: #bb9af7;
+.icono_apagado
+{
+    color: #40a02b;
 }
 
-.boton_volumen:hover .icono {
-  color: #bb9af7;
+.boton_apagado:hover .icono_apagado
+{
+    color: #d20f39;
 }
 
-.boton_apagado:hover .icono_apagado {
-  color: #bb9af7;
+/*============= OSD de brillo ============= */
+.osd-box
+{
+    font-family: "Hack Nerd Font", monospace;
+    background-color: #eff1f5;
+    border-radius: 12px;
+    padding: 16px 24px;
+    border: 2px solid #df8e1d;
 }
 
-/* --- OSD de brillo --- */
-.osd-box {
-  background-color: #1a1b26;
-  border-radius: 12px;
-  padding: 16px 24px;
-  font-family: "Hack Nerd Font", monospace;
-  color: #c0caf5;
-  border: 2px solid #7aa2f7;
+/* Icono de la barra de progreso */
+.osd-icono
+{
+    font-size: 28px;
+    color: #df8e1d;
 }
 
-.osd-icono {
-  font-size: 28px;
-  color: #7aa2f7;
+/* Barra de progreso */
+.osd-progreso
+{
+    padding: 0;
+    border: none;
 }
 
-/* El widget progressbar en sí no necesita estilos */
-.osd-progreso {
-  padding: 0;
-  border: none;
+/* Fondo de la barra de progreso */
+progressbar.osd-progreso trough
+{
+    background-color: #ccd0da;
+    border-radius: 7px;
+    min-height: 14px;
+    min-width: 200px; /* El ancho se define aquí */
+    padding: 0;
+    border: none;
 }
 
-/* Carril de fondo (trough) */
-progressbar.osd-progreso trough {
-  background-color: #24283b;
-  border-radius: 7px;
-  min-height: 14px;
-  min-width: 200px; /* El ancho se define aquí */
-  padding: 0;
-  border: none;
+/* Relleno de la barra de progreso */
+progressbar.osd-progreso progress
+{
+    background-color: #df8e1d;
+    border-radius: 7px;
+    min-height: 14px;
+    padding: 0;
+    border: none;
 }
 
-/* Relleno (progress) */
-progressbar.osd-progreso progress {
-  background-color: #7aa2f7;
-  border-radius: 7px;
-  min-height: 14px;
-  padding: 0;
-  border: none;
-}
-
-.osd-valor {
-  font-size: 14px;
-  color: #c0caf5;
+/* Valor numérico de la barra de progreso (ejemplo: 20%) */
+.osd-valor
+{
+    font-size: 14px;
+    color: #df8e1d;
 }
