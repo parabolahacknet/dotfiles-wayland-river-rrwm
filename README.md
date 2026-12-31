@@ -108,9 +108,9 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
 
 ## Créditos y Agradecimientos
 
-### Inspiración para la Barra de Estado (eww)
+### Inspiración para la Barra de Estado
 
-El diseño conceptual y la estética de mi barra de estado, implementada con eww, están inspirados en el tema "Emilia" del repositorio de dotfiles de gh0stzk.
+El diseño conceptual y la estética de mi barra de estado, implementada con eww, están inspirados en el tema "Emilia" del siguiente repositorio:
 
 *   **Repositorio:** [gh0stzk/dotfiles](https://github.com/gh0stzk/dotfiles)
 
