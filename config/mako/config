@@ -1,4 +1,3 @@
-# Fuente y geometría
 font=Hack Nerd Font 11
 width=360
 height=120
@@ -13,28 +12,27 @@ ignore-timeout=0
 max-visible=4
 sort=-time
 
-# Paleta Tokyo Night (coherente con eww.css)
-background-color=#1a1b26
-text-color=#c0caf5
-border-color=#7aa2f7
-progress-color=over #24283b
+# Paleta Catppuccin Latte
+text-color=#4c4f69
+background-color=#eff1f5
+border-color=#1e66f5
+progress-color=over #40a02b
 
 [urgency=low]
-border-color=#414868
-default-timeout=4000
+border-color=#40a02b
+default-timeout=10000
 
 [urgency=normal]
-border-color=#7aa2f7
-default-timeout=6000
+border-color=#df8e1d
+default-timeout=10000
 
 [urgency=high]
-border-color=#f7768e
-text-color=#c0caf5
-default-timeout=0
+border-color=#d20f39
+default-timeout=10000
 
 [app-name=waybar|eww]
 invisible=1
 
-[app-name=Firefox]
-border-color=#9ece6a
-default-timeout=7000
+[app-name=icecat-default]
+border-color=#1e66f5
+default-timeout=10000
