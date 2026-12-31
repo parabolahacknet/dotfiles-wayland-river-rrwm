@@ -9,7 +9,7 @@
 ## GNU Emacs (CLI)
 <img width="1920" height="1080" alt="captura-20261230-203811" src="https://github.com/user-attachments/assets/0b39b085-0671-4714-91f5-644079220a7d" />
 
-## Software usado en mi Computadora
+# Software usado en mi Computadora
 
 | Descripción | Software |
 |---|---|
@@ -34,7 +34,7 @@
 | Editor de código | GNU Emacs |
 | Navegador | Icecat |
 
-## Paquetes Necesarios para usar mi Configuración de Emacs
+# Paquetes Necesarios para usar mi Configuración de Emacs
 
 Dependencias en Arch Linux:
 
@@ -87,7 +87,7 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
 
 4. Instalar la fuente "Hack Nerd Font".
 
-## Notas de Portabilidad
+# Notas de Portabilidad
 
 1. En "rrwm.toml", yo uso `variant = "intl"` (Estados Unidos - Internacional).
 
@@ -106,9 +106,9 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
 > [!WARNING]
 > Si los colores #bd93f9 y #6C7086 no coinciden con los valores de "focused_style" y "occupied_style" en "rrwm.toml", las etiquetas del script no funcionarán correctamente.
 
-## Créditos y Agradecimientos
+# Créditos y Agradecimientos
 
-### Inspiración para la Barra de Estado
+## Inspiración para la Barra de Estado
 
 El diseño conceptual y la estética de mi barra de estado, implementada con eww, están inspirados en el tema "Emilia" del siguiente repositorio:
 
