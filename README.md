@@ -4,11 +4,10 @@
 <img width="1920" height="1080" alt="captura-20261220-175251" src="https://github.com/user-attachments/assets/ed9addf1-dfee-452a-a259-345025725d3c" />
 
 ## Monitor 2 (HDMI-A-1)
-<img width="1920" height="1080" alt="captura-20261226-112210" src="https://github.com/user-attachments/assets/721ad403-bf80-435b-9759-9e9758ad1731" />
+<img width="1920" height="1080" alt="captura-20261230-203748" src="https://github.com/user-attachments/assets/22f1b334-11fd-4e61-869c-56b1faefabb0" />
 
 ## GNU Emacs (CLI)
-<img width="1920" height="1080" alt="captura-20261222-233134" src="https://github.com/user-attachments/assets/a2073ac8-860d-4f03-b95f-dcc01de91ca4" />
-
+<img width="1920" height="1080" alt="captura-20261230-203811" src="https://github.com/user-attachments/assets/0b39b085-0671-4714-91f5-644079220a7d" />
 
 ## Software usado en mi Computadora
 
