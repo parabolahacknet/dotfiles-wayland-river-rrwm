@@ -105,3 +105,13 @@ Para que funcione el archivo de configuración de Emacs (".emacs") se deben inst
 
 > [!WARNING]
 > Si los colores #bd93f9 y #6C7086 no coinciden con los valores de "focused_style" y "occupied_style" en "rrwm.toml", las etiquetas del script no funcionarán correctamente.
+
+## Créditos y Agradecimientos
+
+### Inspiración para la Barra de Estado (eww)
+
+El diseño conceptual y la estética de mi barra de estado, implementada con eww, están inspirados en el tema "Emilia" del repositorio de dotfiles de gh0stzk.
+
+*   **Repositorio:** [gh0stzk/dotfiles](https://github.com/gh0stzk/dotfiles)
+
+Es importante señalar que **no he copiado código** de dicho repositorio. Toda la implementación de eww (archivos ".yuck', ".scss" y scripts) es de mi propia autoría, aunque el resultado visual y la organización de los módulos sigan la línea del tema antes mencionado.
